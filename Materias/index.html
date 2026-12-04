@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentFlow - Materias</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/sidebar1.css" />
+  <style>
+    .encabezado {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .encabezado-titulo {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .encabezado-titulo span {
+      font-size: 25px;
+      font-weight: 600;
+    }
+
+    .boton-nueva-materia,
+    .primary-button {
+      height: fit-content;
+      padding: 8px 20px;
+      border-radius: 5px;
+      border-style: none;
+      background-color: #8a27c3;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    #formulario {
+      display: flex;
+      align-items: end;
+      width: 100%;
+      gap: 40px;
+      padding: 20px;
+    }
+
+    #formulario button {
+      height: fit-content;
+      padding: 8px 20px;
+      border-radius: 5px;
+      border-style: none;
+      background-color: #8a27c3;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    #formulario .boton-cancelar {
+      background-color: white;
+      color: black;
+      border: 1px solid lightgrey;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .campo input {
+      width: 150px;
+    }
+
+    .campo input[type="text"] {
+      padding: 10px;
+      width: 200px;
+    }
+
+    .bloque-formulario {
+      background-color: white;
+      width: 100%;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .bloque-formulario span {
+      width: 100%;
+      background-color: #f5f5f5;
+      display: inline-block;
+      font-weight: 700;
+      padding: 15px 20px;
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    .circuloColor {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--color);
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wireframe-shell">
+    <aside class="wireframe-sidebar" aria-label="Barra lateral">
+      <div>
+        <img src="./imgs/logo.jpeg" alt="Logo StudentFlow">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-nav-link">
+          <span class="sidebar-nav-icon" aria-hidden="true">⌂</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="sidebar-nav-link is-active">
+          <span class="sidebar-nav-icon" aria-hidden="true">📖</span>
+          <span>Materias</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+          <span class="sidebar-nav-icon" aria-hidden="true">🗒️</span>
+          <span>Tareas</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+          <span class="sidebar-nav-icon" aria-hidden="true">🗓️</span>
+          <span>Calendario</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+          <span class="sidebar-nav-icon" aria-hidden="true">⏱️</span>
+          <span>Pomodoro</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+          <span class="sidebar-nav-icon" aria-hidden="true">📊</span>
+          <span>Estadísticas</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+          <span class="sidebar-nav-icon" aria-hidden="true">⚙️</span>
+          <span>Ajustes</span>
+        </a>
+      </nav>
+    </aside>
+
+    <section class="wireframe-main">
+      <header class="wireframe-header" aria-label="Encabezado">
+        <h1>Encabezado</h1>
+      </header>
+
+      <section class="wireframe-content" aria-label="Contenido principal">
+        <div class="encabezado">
+          <div class="encabezado-titulo">
+            <span>Materias</span>
+            <p>Organiza tus asignaturas y asígnales un color</p>
+          </div>
+          <button type="button" id="btn-mostrar-form" class="boton-nueva-materia">+ Nueva materia</button>
+        </div>
+
+        <div id="contenedor-formulario" class="bloque-formulario oculto">
+          <span id="titulo-formulario">Nueva Materia</span>
+          <div id="Materias-component-slot" aria-label="Espacio del componente de materias"></div>
+        </div>
+
+        <div class="card" aria-labelledby="table-title">
+          <header class="card-header">
+            <h2 id="table-title" class="table-title">Listado de materias</h2>
+          </header>
+          <div class="card-body">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <label for="page-size">
+                  Mostrar
+                  <select id="page-size">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                  </select>
+                  registros
+                </label>
+              </div>
+            </div>
+
+            <div class="table-container" role="region" aria-label="Materias" tabindex="0">
+              <table>
+                <colgroup>
+                  <col class="materia-column">
+                  <col class="codigo-column">
+                  <col class="color-column">
+                  <col class="actions-column">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col" data-sort-column="nombre" aria-sort="ascending">
+                      <button class="sort-button" type="button" data-sort="nombre">
+                        Materia
+                        <span class="sort-icon" aria-hidden="true"><span>↑</span><span>↓</span></span>
+                      </button>
+                    </th>
+                    <th scope="col" data-sort-column="codigo" aria-sort="none">
+                      <button class="sort-button" type="button" data-sort="codigo">
+                        Código
+                        <span class="sort-icon" aria-hidden="true"><span>↑</span><span>↓</span></span>
+                      </button>
+                    </th>
+                    <th scope="col">Color</th>
+                    <th scope="col">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body">
+                  <tr>
+                    <td class="empty" colspan="4">Cargando materias...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <p id="table-info" aria-live="polite"></p>
+              <nav id="pagination" class="pagination" aria-label="Paginación de materias"></nav>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="./materia-listado.js"></script>
+  <script>
+    const MateriasComponentSlot = document.getElementById("Materias-component-slot");
+
+    async function loadMateriasComponent() {
+      try {
+        const response = await fetch("./componentes/materias-form.html");
+        if (!response.ok) {
+          throw new Error("No fue posible cargar el componente materias form.");
+        }
+        MateriasComponentSlot.innerHTML = await response.text();
+      } catch (error) {
+        console.error(error);
+        MateriasComponentSlot.innerHTML = "<p>No se pudo cargar el componente de materias</p>";
+      }
+    }
+
+    async function iniciarPagina() {
+      await loadMateriasComponent();
+
+      if (typeof iniciarMaterias === "function") {
+        iniciarMaterias();
+      }
+    }
+
+    iniciarPagina();
+  </script>
+</body>
+
+</html>

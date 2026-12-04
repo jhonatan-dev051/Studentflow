@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudentFlow - Tareas, Subtareas y Recordatorios</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/sidebar.css" />
+    <link rel="stylesheet" href="./css/materia-form.css" />
+</head>
+
+<body>
+    <main class="wireframe-shell">
+        <aside class="wireframe-sidebar" aria-label="Barra lateral">
+            <div class="sidebar-panel">
+                <div class="sidebar-brand">
+                    <img src="./imgs/logo.jpeg" alt="Logo StudentFlow" class="sidebar-brand-logo">
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a href="#" class="sidebar-nav-link">
+                        <span class="sidebar-nav-icon" aria-hidden="true">⌂</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="sidebar-nav-link">
+                        <span class="sidebar-nav-icon" aria-hidden="true">📖</span>
+                        <span>Materias</span>
+                    </a>
+                    <a href="#" class="sidebar-nav-link is-active">
+                        <span class="sidebar-nav-icon" aria-hidden="true">🗒️</span>
+                        <span>Tareas</span>
+                    </a>
+                    <a href="#" class="sidebar-nav-link">
+                        <span class="sidebar-nav-icon" aria-hidden="true">🗓️</span>
+                        <span>Calendario</span>
+                    </a>
+                    <a href="#" class="sidebar-nav-link">
+                        <span class="sidebar-nav-icon" aria-hidden="true">⏱️</span>
+                        <span>Pomodoro</span>
+                    </a>
+                    <a href="#" class="sidebar-nav-link">
+                        <span class="sidebar-nav-icon" aria-hidden="true">📊</span>
+                        <span>Estadísticas</span>
+                    </a>
+                    <a href="#" class="sidebar-nav-link">
+                        <span class="sidebar-nav-icon" aria-hidden="true">⚙️</span>
+                        <span>Ajustes</span>
+                    </a>
+                </nav>
+
+
+
+
+            </div>
+        </aside>
+
+        <section class="wireframe-main">
+            <header class="wireframe-header" aria-label="Encabezado">
+
+
+
+
+                <h1>Encabezado</h1>
+
+            </header>
+
+            <section class="wireframe-content" aria-label="Contenido principal">
+                <div class="encabezado">
+                    <div class="encabezado-titulo">
+                        <span>Tareas y Seguimiento</span>
+                        <p>Visualiza tus tareas académicas, subtareas y recordatorios registrados</p>
+                    </div>
+                    <button type="button" id="btn-mostrar-form" class="boton-nueva-materia">+ Nueva tarea</button>
+                </div>
+
+                <div id="contenedor-formulario" class="bloque-formulario materia-form-card oculto">
+                    <div class="materia-form-card-header">
+                        <span id="titulo-formulario">Nueva Tarea</span>
+                    </div>
+                    <div id="Materias-component-slot" class="materia-form-card-body"
+                        aria-label="Espacio del formulario"></div>
+                </div>
+
+                <!-- TABLA 1: TAREAS -->
+                <div class="card" aria-labelledby="tareas-title" style="margin-bottom: 22px;">
+                    <header class="card-header">
+                        <h2 id="tareas-title" class="table-title">Tareas</h2>
+                    </header>
+                    <div class="card-body">
+                        <div class="toolbar">
+                            <div class="toolbar-left">
+                                <label for="page-size-tareas">
+                                    Mostrar
+                                    <select id="page-size-tareas">
+                                        <option value="5" selected>5</option>
+                                        <option value="10">10</option>
+                                        <option value="25">25</option>
+                                    </select>
+                                    registros
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="table-container" role="region" aria-label="Tareas" tabindex="0">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col" data-sort-column="titulo" aria-sort="ascending">
+                                            <button class="sort-button" type="button" data-tabla="tareas"
+                                                data-sort="titulo">
+                                                Título
+                                                <span class="sort-icon"
+                                                    aria-hidden="true"><span>↑</span><span>↓</span></span>
+                                            </button>
+                                        </th>
+                                        <th scope="col">Descripción</th>
+                                        <th scope="col" data-sort-column="fechaEntrega" aria-sort="none">
+                                            <button class="sort-button" type="button" data-tabla="tareas"
+                                                data-sort="fechaEntrega">
+                                                Entrega
+                                                <span class="sort-icon"
+                                                    aria-hidden="true"><span>↑</span><span>↓</span></span>
+                                            </button>
+                                        </th>
+                                        <th scope="col">Prioridad</th>
+                                        <th scope="col">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body-tareas">
+                                    <tr>
+                                        <td class="empty" colspan="8">Cargando tareas...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="table-footer">
+                            <p id="table-info-tareas" aria-live="polite"></p>
+                            <nav id="pagination-tareas" class="pagination" aria-label="Paginación de tareas"></nav>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABLA 2: SUBTAREAS -->
+                <div class="card" aria-labelledby="subtareas-title" style="margin-bottom: 22px;">
+                    <header class="card-header">
+                        <h2 id="subtareas-title" class="table-title">Subtareas</h2>
+                    </header>
+                    <div class="card-body">
+                        <div class="toolbar">
+                            <div class="toolbar-left">
+                                <label for="page-size-subtareas">
+                                    Mostrar
+                                    <select id="page-size-subtareas">
+                                        <option value="5" selected>5</option>
+                                        <option value="10">10</option>
+                                        <option value="25">25</option>
+                                    </select>
+                                    registros
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="table-container" role="region" aria-label="Subtareas" tabindex="0">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col" data-sort-column="orden" aria-sort="ascending">
+                                            <button class="sort-button" type="button" data-tabla="subtareas"
+                                                data-sort="orden">
+                                                Orden
+                                                <span class="sort-icon"
+                                                    aria-hidden="true"><span>↑</span><span>↓</span></span>
+                                            </button>
+                                        </th>
+                                        <th scope="col">Tarea ID</th>
+                                        <th scope="col" data-sort-column="titulo" aria-sort="none">
+                                            <button class="sort-button" type="button" data-tabla="subtareas"
+                                                data-sort="titulo">
+                                                Título
+                                                <span class="sort-icon"
+                                                    aria-hidden="true"><span>↑</span><span>↓</span></span>
+                                            </button>
+                                        </th>
+                                        <th scope="col">Estado</th>
+                                        <th scope="col">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body-subtareas">
+                                    <tr>
+                                        <td class="empty" colspan="5">Cargando subtareas...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="table-footer">
+                            <p id="table-info-subtareas" aria-live="polite"></p>
+                            <nav id="pagination-subtareas" class="pagination" aria-label="Paginación de subtareas">
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABLA 3: RECORDATORIOS -->
+                <div class="card" aria-labelledby="recordatorios-title">
+                    <header class="card-header">
+                        <h2 id="recordatorios-title" class="table-title">Recordatorios</h2>
+                    </header>
+                    <div class="card-body">
+                        <div class="toolbar">
+                            <div class="toolbar-left">
+                                <label for="page-size-recordatorios">
+                                    Mostrar
+                                    <select id="page-size-recordatorios">
+                                        <option value="5" selected>5</option>
+                                        <option value="10">10</option>
+                                        <option value="25">25</option>
+                                    </select>
+                                    registros
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="table-container" role="region" aria-label="Recordatorios" tabindex="0">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Tarea ID</th>
+                                        <th scope="col">Mensaje</th>
+                                        <th scope="col" data-sort-column="fechaHora" aria-sort="ascending">
+                                            <button class="sort-button" type="button" data-tabla="recordatorios"
+                                                data-sort="fechaHora">
+                                                Fecha y hora
+                                                <span class="sort-icon"
+                                                    aria-hidden="true"><span>↑</span><span>↓</span></span>
+                                            </button>
+                                        </th>
+
+                                        <th scope="col">Leído</th>
+                                        <th scope="col">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body-recordatorios">
+                                    <tr>
+                                        <td class="empty" colspan="6">Cargando recordatorios...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="table-footer">
+                            <p id="table-info-recordatorios" aria-live="polite"></p>
+                            <nav id="pagination-recordatorios" class="pagination"
+                                aria-label="Paginación de recordatorios"></nav>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="./tareas-listado.js"></script>
+    <script>
+        const MateriasComponentSlot = document.getElementById("Materias-component-slot");
+
+        async function loadMateriasComponent() {
+            try {
+                const response = await fetch("./componentes/materias-form.html");
+                if (!response.ok) {
+                    throw new Error("No fue posible cargar el componente materias form.");
+                }
+                MateriasComponentSlot.innerHTML = await response.text();
+            } catch (error) {
+                console.error(error);
+                MateriasComponentSlot.innerHTML = "<p>No se pudo cargar el componente de materias</p>";
+            }
+        }
+
+        async function iniciarPagina() {
+            await loadMateriasComponent();
+
+            if (typeof iniciarTareas === "function") {
+                iniciarTareas();
+            }
+        }
+
+        iniciarPagina();
+    </script>
+</body>
+
+</html>

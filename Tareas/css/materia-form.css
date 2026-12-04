@@ -1,0 +1,29 @@
+.materia-form-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.materia-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.materia-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.materia-save-button {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.materia-cancel-button {
+    background: #ffffff;
+    color: var(--text-main);
+    border: 1px solid #d5dae3;
+}
